@@ -28,13 +28,16 @@ svg{width:100%;height:auto;display:block}
 svg circle.seat{cursor:pointer;transition:opacity .15s}
 svg circle.seat:hover{stroke-width:2.2}
 .axis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:2px}
-.blocs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;margin-top:14px}
-@media (max-width:420px){.blocs{grid-template-columns:1fr}}
-.bloc{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--sub);border:1px solid transparent;background:none;text-align:left;font-family:inherit}
+.blocs{display:flex;flex-direction:column;gap:1px;margin-top:14px}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) 48px 48px 48px;align-items:center;gap:6px;padding:6px 8px;border-radius:8px;font-size:14px;color:var(--sub);border:1px solid transparent;background:none;text-align:left;font-family:inherit;width:100%}
+.brow>span:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.brow.head{font-size:12px;color:var(--muted);padding-bottom:2px}
+.brow.total{border-top:1px solid var(--line);border-radius:0;color:var(--ink);font-weight:600;margin-top:4px;padding-top:8px}
+.bloc{cursor:pointer}
 .bloc:hover{background:var(--chip)}
 .bloc.active{border-color:var(--line);background:var(--chip);color:var(--ink)}
+.bname{display:flex;align-items:center;gap:9px;min-width:0}
 .dot{width:11px;height:11px;border-radius:50%;flex:none}
-.bloc .cnt{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px}
 .search{display:flex;gap:8px;margin-bottom:14px}
 .search input{flex:1;padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;font-family:inherit}
 #detail h2{font-size:19px;font-weight:600;margin:0 0 4px;display:flex;align-items:center;gap:8px}
@@ -136,12 +139,16 @@ const tt=document.createElementNS(ns,"text");
 tt.setAttribute("x",cx);tt.setAttribute("y",cy-6);tt.setAttribute("text-anchor","middle");tt.setAttribute("font-size","26");tt.setAttribute("font-weight","600");tt.setAttribute("fill","var(--ink)");tt.textContent=N;svg.appendChild(tt);
 
 const blocsEl=document.getElementById("blocs");
+const cnt=(list,s)=>list.filter(c=>c[2]===s).length;
+const cell=n=>n?n:"–";
+blocsEl.insertAdjacentHTML("beforeend",`<div class="brow head"><span>ブロック</span><span>中国</span><span>中立</span><span>西側</span></div>`);
 BLOCS.forEach(b=>{
-  const n=COUNTRIES.filter(c=>c[1]===b.id).length;
-  const btn=document.createElement("button");btn.className="bloc";btn.dataset.id=b.id;
-  btn.innerHTML=`<span class="dot" style="background:${b.color}"></span>${b.name}<span class="cnt">${n}</span>`;
+  const l=COUNTRIES.filter(c=>c[1]===b.id);
+  const btn=document.createElement("button");btn.className="brow bloc";btn.dataset.id=b.id;
+  btn.innerHTML=`<span class="bname"><span class="dot" style="background:${b.color}"></span>${b.name}</span><span>${cell(cnt(l,"C"))}</span><span>${cell(cnt(l,"N"))}</span><span>${cell(cnt(l,"W"))}</span>`;
   btn.addEventListener("click",()=>showBloc(b.id));blocsEl.appendChild(btn);
 });
+blocsEl.insertAdjacentHTML("beforeend",`<div class="brow total"><span>合計 ${COUNTRIES.length}</span><span>${cnt(COUNTRIES,"C")}</span><span>${cnt(COUNTRIES,"N")}</span><span>${cnt(COUNTRIES,"W")}</span></div>`);
 const dl=document.getElementById("clist");
 COUNTRIES.map(c=>c[0]).sort((a,b)=>a.localeCompare(b,"ja")).forEach(n=>{const o=document.createElement("option");o.value=n;dl.appendChild(o);});
 document.getElementById("q").addEventListener("change",e=>{const v=e.target.value.trim();if(COUNTRIES.some(c=>c[0]===v))showCountry(v);});
