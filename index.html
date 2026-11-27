@@ -129,7 +129,7 @@ seq.forEach((c,i)=>{
     const rg=document.createElementNS(ns,"circle");
     rg.setAttribute("cx",p.x.toFixed(1));rg.setAttribute("cy",p.y.toFixed(1));rg.setAttribute("r","8.5");rg.setAttribute("fill","none");rg.setAttribute("stroke","var(--ink)");rg.setAttribute("stroke-width","1");rg.style.pointerEvents="none";
     svg.appendChild(rg);
-    const tx=document.createElementNS(ns,"text");tx.setAttribute("x",(p.x-2).toFixed(1));tx.setAttribute("y",(p.y+22).toFixed(1));tx.setAttribute("text-anchor","middle");tx.setAttribute("font-size","11");tx.setAttribute("fill","var(--sub)");tx.textContent="日本";svg.appendChild(tx);
+    const tx=document.createElementNS(ns,"text");tx.setAttribute("x",(p.x-12).toFixed(1));tx.setAttribute("y",(p.y+4).toFixed(1));tx.setAttribute("text-anchor","end");tx.setAttribute("font-size","11");tx.setAttribute("fill","var(--sub)");tx.textContent="日本";svg.appendChild(tx);
   }
 });
 const tt=document.createElementNS(ns,"text");
