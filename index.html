@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>国連193か国 対中姿勢の議席図と対日評価</title>
+<meta name="description" content="国連加盟193か国を地域ブロックと中国をめぐる立場で議席図に整理し、日本の関与と各国の対日世論をまとめたサイト">
+<style>
+:root{
+  --bg:#f7f6f2;--card:#ffffff;--ink:#1b1b19;--sub:#55544f;--muted:#8a8882;--line:rgba(0,0,0,.09);
+  --c:#E24B4A;--n:#A9A79E;--w:#185FA5;--accent:#185FA5;--chip:#efede6;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#141413;--card:#1e1e1c;--ink:#f0efea;--sub:#c3c2b7;--muted:#8a8882;--line:rgba(255,255,255,.1);--n:#6f6e68;--w:#5a9de0;--accent:#7fb4ea;--chip:#2a2a27}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif;line-height:1.7;font-size:15px}
+header{max-width:1080px;margin:0 auto;padding:32px 20px 8px}
+h1{font-size:24px;font-weight:600;margin:0 0 6px;letter-spacing:.01em}
+.lead{color:var(--sub);margin:0;font-size:14px}
+main{max-width:1080px;margin:0 auto;padding:12px 20px 40px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
+@media (max-width:860px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stance{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--sub);margin-bottom:6px}
+.stance span{display:flex;align-items:center;gap:6px}
+.ring{width:12px;height:12px;border-radius:50%;border:1.5px solid}
+svg{width:100%;height:auto;display:block}
+svg circle.seat{cursor:pointer;transition:opacity .15s}
+svg circle.seat:hover{stroke-width:2.2}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:2px}
+.blocs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;margin-top:14px}
+@media (max-width:420px){.blocs{grid-template-columns:1fr}}
+.bloc{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--sub);border:1px solid transparent;background:none;text-align:left;font-family:inherit}
+.bloc:hover{background:var(--chip)}
+.bloc.active{border-color:var(--line);background:var(--chip);color:var(--ink)}
+.dot{width:11px;height:11px;border-radius:50%;flex:none}
+.bloc .cnt{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px}
+.search{display:flex;gap:8px;margin-bottom:14px}
+.search input{flex:1;padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;font-family:inherit}
+#detail h2{font-size:19px;font-weight:600;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+#detail h3{font-size:13px;font-weight:600;color:var(--muted);margin:16px 0 6px;letter-spacing:.04em}
+#detail ul{margin:0;padding-left:1.2em}
+#detail li{margin:3px 0}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid;margin-right:6px}
+.tag.C{color:var(--c);border-color:var(--c)}.tag.N{color:var(--sub);border-color:var(--n)}.tag.W{color:var(--w);border-color:var(--w)}
+.basis{font-size:12px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:12px;padding:2px 9px;border-radius:99px;background:var(--chip);border:1px solid transparent;cursor:pointer;color:var(--ink);font-family:inherit}
+.chip.C{border-color:var(--c)}.chip.N{border-color:var(--n)}.chip.W{border-color:var(--w)}
+.bar{display:flex;height:8px;border-radius:99px;overflow:hidden;margin:8px 0 2px;background:var(--chip)}
+.bar span{display:block;height:100%}
+.op{background:var(--chip);border-radius:10px;padding:10px 12px;font-size:14px}
+.op .src{font-size:12px;color:var(--muted);margin-top:4px}
+a{color:var(--accent)}
+.note{font-size:13px;color:var(--sub)}
+footer{max-width:1080px;margin:0 auto;padding:0 20px 48px}
+footer .card{font-size:13px;color:var(--sub)}
+footer h2{font-size:15px;color:var(--ink);margin:0 0 8px;font-weight:600}
+footer ul{padding-left:1.2em;margin:6px 0}
+.back{font-size:12px;background:none;border:1px solid var(--line);color:var(--sub);border-radius:8px;padding:3px 10px;cursor:pointer;margin-bottom:10px;font-family:inherit}
+</style>
+</head>
+<body>
+<header>
+  <h1>国連193か国、中国をめぐる「議席図」と日本の評価</h1>
+  <p class="lead">国連総会は1国1票。各国を地域ブロック（内側の色）と中国をめぐる立場（縁の色）で並べました。席やブロックを押すと、日本の関与や各国の対日世論が表示されます。</p>
+</header>
+<main>
+  <section class="card">
+    <div class="stance">
+      <span><i class="ring" style="border-color:var(--c)"></i>中国支持 <b id="nC"></b></span>
+      <span><i class="ring" style="border-color:var(--n)"></i>中立 <b id="nN"></b></span>
+      <span><i class="ring" style="border-color:var(--w)"></i>日本・西側 <b id="nW"></b></span>
+    </div>
+    <svg id="hemi" viewBox="0 0 400 214" role="img" aria-label="国連加盟193か国の半円議席図"></svg>
+    <div class="axis"><span>強い中国支持</span><span>過半数 97</span><span>強い西側寄り</span></div>
+    <div class="blocs" id="blocs"></div>
+  </section>
+  <section class="card">
+    <div class="search"><input id="q" type="search" placeholder="国名で検索（例：ブラジル）" list="clist" autocomplete="off"><datalist id="clist"></datalist></div>
+    <div id="detail"></div>
+  </section>
+</main>
+<footer>
+  <div class="card">
+    <h2>データについて</h2>
+    <ul>
+      <li><b>日本・西側（青縁）</b>：2023年の国連総会第3委員会で、新疆の人権状況に懸念を示した共同声明の署名国（51か国からフィジーの撤回を除いた50か国）。実データです。</li>
+      <li><b>中国支持（赤縁）と中立（灰縁）</b>：中国は2023年に72か国の支持を得たと発表しましたが、国名リストを公表していません。そのため、2020年の中国支持声明の署名国リストなどをもとに推定し、合計を72に合わせています。政権交代などで立場が変わった可能性がある国（フィリピン、シリア、アフガニスタン、ボリビアなど）は中立にしています。</li>
+      <li><b>地域ブロックの並び順</b>：中国関連の国連投票での一般的な傾向にもとづく分析です。</li>
+      <li><b>対日世論</b>：外務省の海外対日世論調査、ISEASの東南アジア有識者調査、日韓・日中の共同世論調査を使用。外務省の調査は複数国をまとめた平均値しか公表されていない地域があり、その場合は「◯か国平均」と表示しています。調査がない国は「データなし」と表示しています。</li>
+      <li><b>メディアの論調</b>：ブロック単位の大まかな傾向で、国別の体系的なメディア分析ではありません。</li>
+    </ul>
+    <h2 style="margin-top:14px">出典</h2>
+    <ul id="srcs"></ul>
+    <p style="margin:10px 0 0">2026年11月時点の情報にもとづいて作成。</p>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script>
+const SL={C:"中国支持",N:"中立",W:"日本・西側"};
+const blocById=Object.fromEntries(BLOCS.map(b=>[b.id,b]));
+const order=BLOCS.map(b=>b.id);
+const seq=[];
+["C","N","W"].forEach(s=>order.forEach(bid=>COUNTRIES.filter(c=>c[1]===bid&&c[2]===s).forEach(c=>seq.push(c))));
+["C","N","W"].forEach(s=>document.getElementById("n"+s).textContent=COUNTRIES.filter(c=>c[2]===s).length);
+
+const svg=document.getElementById("hemi"),ns="http://www.w3.org/2000/svg";
+const N=seq.length,rows=8,r0=70,r1=185,cx=200,cy=200;
+const radii=[...Array(rows)].map((_,i)=>r0+(r1-r0)*i/(rows-1));
+const sum=radii.reduce((a,b)=>a+b,0);
+let counts=radii.map(r=>Math.round(N*r/sum));counts[rows-1]+=N-counts.reduce((a,b)=>a+b,0);
+let pos=[];
+radii.forEach((r,i)=>{const n=counts[i];for(let j=0;j<n;j++){const a=Math.PI-Math.PI*j/(n-1);pos.push({x:cx+r*Math.cos(a),y:cy-r*Math.sin(a),a});}});
+pos.sort((p,q)=>q.a-p.a);
+const ln=document.createElementNS(ns,"line");
+Object.entries({x1:cx,y1:cy-r0+14,x2:cx,y2:cy-r1-10,stroke:"#8a8882","stroke-dasharray":"3 3"}).forEach(([k,v])=>ln.setAttribute(k,v));svg.appendChild(ln);
+const stroke={C:"var(--c)",N:"var(--n)",W:"var(--w)"};
+const seatEls={};
+seq.forEach((c,i)=>{
+  const p=pos[i],el=document.createElementNS(ns,"circle");
+  el.setAttribute("cx",p.x.toFixed(1));el.setAttribute("cy",p.y.toFixed(1));el.setAttribute("r","5.3");
+  el.setAttribute("fill",blocById[c[1]].color);el.setAttribute("stroke",stroke[c[2]]);el.setAttribute("stroke-width","1.2");
+  el.setAttribute("class","seat");el.dataset.bloc=c[1];
+  const t=document.createElementNS(ns,"title");t.textContent=`${c[0]}（${blocById[c[1]].name}／${SL[c[2]]}）`;el.appendChild(t);
+  el.addEventListener("click",()=>showCountry(c[0]));
+  svg.appendChild(el);seatEls[c[0]]=el;
+  if(c[0]==="日本"){
+    const rg=document.createElementNS(ns,"circle");
+    rg.setAttribute("cx",p.x.toFixed(1));rg.setAttribute("cy",p.y.toFixed(1));rg.setAttribute("r","8.5");rg.setAttribute("fill","none");rg.setAttribute("stroke","var(--ink)");rg.setAttribute("stroke-width","1");rg.style.pointerEvents="none";
+    svg.appendChild(rg);
+    const tx=document.createElementNS(ns,"text");tx.setAttribute("x",(p.x-2).toFixed(1));tx.setAttribute("y",(p.y+22).toFixed(1));tx.setAttribute("text-anchor","middle");tx.setAttribute("font-size","11");tx.setAttribute("fill","var(--sub)");tx.textContent="日本";svg.appendChild(tx);
+  }
+});
+const tt=document.createElementNS(ns,"text");
+tt.setAttribute("x",cx);tt.setAttribute("y",cy-6);tt.setAttribute("text-anchor","middle");tt.setAttribute("font-size","26");tt.setAttribute("font-weight","600");tt.setAttribute("fill","var(--ink)");tt.textContent=N;svg.appendChild(tt);
+
+const blocsEl=document.getElementById("blocs");
+BLOCS.forEach(b=>{
+  const n=COUNTRIES.filter(c=>c[1]===b.id).length;
+  const btn=document.createElement("button");btn.className="bloc";btn.dataset.id=b.id;
+  btn.innerHTML=`<span class="dot" style="background:${b.color}"></span>${b.name}<span class="cnt">${n}</span>`;
+  btn.addEventListener("click",()=>showBloc(b.id));blocsEl.appendChild(btn);
+});
+const dl=document.getElementById("clist");
+COUNTRIES.map(c=>c[0]).sort((a,b)=>a.localeCompare(b,"ja")).forEach(n=>{const o=document.createElement("option");o.value=n;dl.appendChild(o);});
+document.getElementById("q").addEventListener("change",e=>{const v=e.target.value.trim();if(COUNTRIES.some(c=>c[0]===v))showCountry(v);});
+document.getElementById("srcs").innerHTML=Object.values(SOURCES).map(s=>`<li><a href="${s.url}" target="_blank" rel="noopener">${s.name}</a></li>`).join("");
+
+function highlight(bid,name){
+  Object.entries(seatEls).forEach(([n,el])=>{
+    const on=(!bid&&!name)||(bid&&el.dataset.bloc===bid)||(name&&n===name);
+    el.style.opacity=on?1:.18;
+  });
+  document.querySelectorAll(".bloc").forEach(x=>x.classList.toggle("active",x.dataset.id===bid));
+}
+function stanceBar(list){
+  const t=list.length,c={C:0,N:0,W:0};list.forEach(x=>c[x[2]]++);
+  return `<div class="bar">${["C","N","W"].map(s=>`<span style="width:${c[s]/t*100}%;background:var(--${s.toLowerCase()})"></span>`).join("")}</div>
+  <div class="basis">中国支持 ${c.C}・中立 ${c.N}・日本・西側 ${c.W}</div>`;
+}
+function showOverview(){
+  highlight(null,null);
+  document.getElementById("detail").innerHTML=`
+  <h2>全体の構図</h2>
+  ${stanceBar(COUNTRIES)}
+  <h3>読み方</h3>
+  <ul>
+    <li>日本・西側だけでは過半数（97）に届かず、勝負を決めるのは中立の約70か国。</li>
+    <li>中国の支持は、中東・北アフリカとサハラ以南アフリカに厚い。</li>
+    <li>中南米、ASEAN、太平洋島嶼国、南アジアの中立国が「キャスティングボート」。</li>
+  </ul>
+  <p class="note" style="margin-top:14px">議席図の下にあるブロック名か、議席の丸を押すと詳細が出ます。</p>`;
+}
+function showBloc(bid){
+  const b=blocById[bid],list=COUNTRIES.filter(c=>c[1]===bid);
+  highlight(bid,null);
+  const withData=list.filter(c=>OPINION[c[0]]&&OPINION[c[0]].src).length;
+  document.getElementById("detail").innerHTML=`
+  <button class="back" onclick="showOverview()">← 全体に戻る</button>
+  <h2><span class="dot" style="background:${b.color}"></span>${b.name}<span class="basis" style="font-weight:400">${list.length}か国</span></h2>
+  ${stanceBar(list)}
+  <h3>日本の関与</h3><ul>${b.japan.map(x=>`<li>${x}</li>`).join("")}</ul>
+  <h3>メディアの論調（傾向）</h3><p style="margin:0">${b.media}</p>
+  <h3>国一覧（世論データあり：${withData}か国）</h3>
+  <div class="chips">${list.map(c=>`<button class="chip ${c[2]}" onclick="showCountry('${c[0]}')">${c[0]}</button>`).join("")}</div>`;
+}
+function showCountry(name){
+  const c=COUNTRIES.find(x=>x[0]===name);if(!c)return;
+  const b=blocById[c[1]],op=OPINION[name];
+  highlight(null,name);
+  const basis=c[2]==="W"?"2023年の共同声明に署名（実データ）":(name==="中国"?"当事国":"推定（中国は支持国の国名を公表していないため）");
+  let opHtml;
+  if(op&&op.src){const s=SOURCES[op.src];opHtml=`<div class="op">${op.text}<div class="src">${op.scope==="国別"?"":op.scope+"の値・"}出典：<a href="${s.url}" target="_blank" rel="noopener">${s.name}</a></div></div>`;}
+  else if(op){opHtml=`<div class="op">${op.text}</div>`;}
+  else{opHtml=`<div class="op" style="color:var(--muted)">データなし：この国を対象にした公開の対日世論調査は見つかりませんでした。</div>`;}
+  document.getElementById("detail").innerHTML=`
+  <button class="back" onclick="showBloc('${c[1]}')">← ${b.name}に戻る</button>
+  <h2>${name}</h2>
+  <div><span class="tag ${c[2]}">${SL[c[2]]}</span><span class="basis">${basis}</span></div>
+  <h3>所属ブロック</h3>
+  <p style="margin:0"><button class="chip" onclick="showBloc('${c[1]}')"><span class="dot" style="display:inline-block;width:9px;height:9px;background:${b.color};margin-right:5px;vertical-align:-1px"></span>${b.name}</button></p>
+  <h3>国民の対日評価</h3>${opHtml}
+  <h3>ブロックでの日本の関与</h3><ul>${b.japan.map(x=>`<li>${x}</li>`).join("")}</ul>
+  <h3>メディアの論調（ブロックの傾向）</h3><p style="margin:0">${b.media}</p>`;
+  document.getElementById("q").value="";
+}
+showOverview();
+</script>
+</body>
+</html>
