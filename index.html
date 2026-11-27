@@ -72,7 +72,7 @@ footer ul{padding-left:1.2em;margin:6px 0}
       <span><i class="ring" style="border-color:var(--n)"></i>中立 <b id="nN"></b></span>
       <span><i class="ring" style="border-color:var(--w)"></i>日本・西側 <b id="nW"></b></span>
     </div>
-    <svg id="hemi" viewBox="0 0 400 214" role="img" aria-label="国連加盟193か国の半円議席図"></svg>
+    <svg id="hemi" viewBox="0 0 400 226" role="img" aria-label="国連加盟193か国の半円議席図"></svg>
     <div class="axis"><span>強い中国支持</span><span>過半数 97</span><span>強い西側寄り</span></div>
     <div class="blocs" id="blocs"></div>
   </section>
@@ -129,7 +129,7 @@ seq.forEach((c,i)=>{
     const rg=document.createElementNS(ns,"circle");
     rg.setAttribute("cx",p.x.toFixed(1));rg.setAttribute("cy",p.y.toFixed(1));rg.setAttribute("r","8.5");rg.setAttribute("fill","none");rg.setAttribute("stroke","var(--ink)");rg.setAttribute("stroke-width","1");rg.style.pointerEvents="none";
     svg.appendChild(rg);
-    const tx=document.createElementNS(ns,"text");tx.setAttribute("x",(p.x-12).toFixed(1));tx.setAttribute("y",(p.y+4).toFixed(1));tx.setAttribute("text-anchor","end");tx.setAttribute("font-size","11");tx.setAttribute("fill","var(--sub)");tx.textContent="日本";svg.appendChild(tx);
+    const tx=document.createElementNS(ns,"text");tx.setAttribute("x",(p.x).toFixed(1));tx.setAttribute("y",(p.y+21).toFixed(1));tx.setAttribute("text-anchor","middle");tx.setAttribute("font-size","11");tx.setAttribute("fill","var(--sub)");tx.textContent="日本";svg.appendChild(tx);
   }
 });
 const tt=document.createElementNS(ns,"text");
